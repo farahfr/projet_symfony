@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Shopping Cart - Our Store{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <h1 class="mb-4">Shopping Cart</h1>
+
+        {% if cart.cartItems is empty %}
+            <div class="alert alert-info">
+                Your cart is empty. <a href="{{ path('app_browse_categories') }}">Continue shopping</a>
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for item in cart.cartItems %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+
+                                                    <div>
+                                                        <h6 class="mb-0">{{ item.product.name }}</h6>
+                                                        <small class="text-muted">{{ item.product.category.name }}</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>${{ item.product.price }}</td>
+                                            <td>{{ item.quantity }}</td>
+                                            <td class="fw-bold">${{ item.total }}</td>
+                                            <td>
+                                                <a href="{{ path('app_cart_remove', {'id': item.product.id}) }}" class="btn btn-sm btn-outline-danger">Remove</a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ path('app_browse_categories') }}" class="btn btn-outline-primary">Continue Shopping</a>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Order Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span>${{ cart.total }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping:</span>
+                                <span>$10.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>Total:</strong>
+                                <strong class="text-success">${{ cart.total + 10 }}</strong>
+                            </div>
+                            <div class="d-grid">
+                                <button class="btn btn-success btn-lg">Proceed to Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
